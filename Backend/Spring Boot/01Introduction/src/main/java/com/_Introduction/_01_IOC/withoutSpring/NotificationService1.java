@@ -1,9 +1,9 @@
-package com._Introduction.withoutSpring;
+package com._Introduction._01_IOC.withoutSpring;
 
 //Tightly Coupled
-public class NotificationService {
+public class NotificationService1 {
 
-    EmailService emailService = new EmailService();
+    EmailService1 emailService = new EmailService1();
 
     public void sendNotification() {
         emailService.sendEmail();

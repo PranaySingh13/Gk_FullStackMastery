@@ -1,13 +1,13 @@
-package com._Introduction.withSpring;
+package com._Introduction._01_IOC.withSpring;
 
 import org.springframework.stereotype.Component;
 
 // Loosely Coupled
 @Component
-public class NotificationService {
-    private final EmailService emailService;
+public class NotificationService2 {
+    private final EmailService2 emailService;
 
-    public NotificationService(EmailService emailService) {
+    public NotificationService2(EmailService2 emailService) {
         this.emailService = emailService;
     }
 
