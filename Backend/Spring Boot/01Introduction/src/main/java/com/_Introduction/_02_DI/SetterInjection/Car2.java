@@ -4,12 +4,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class Car {
+public class Car2 {
 
-    private Engine engine;
+    private Engine2 engine;
 
     @Autowired
-    private void setEngine(Engine engine) {
+    private void setEngine(Engine2 engine) {
         this.engine = engine;
     }
 }

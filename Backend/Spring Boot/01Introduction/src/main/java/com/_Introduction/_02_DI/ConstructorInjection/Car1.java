@@ -4,11 +4,11 @@ import org.springframework.stereotype.Component;
 
 //Dependencies are supplied through the class constructor.
 @Component
-public class Car {
+public class Car1 {
 
-    private final Engine engine;
+    private final Engine1 engine;
 
-    public Car(Engine engine) {
+    public Car1(Engine1 engine) {
         this.engine = engine;
     }
 }
