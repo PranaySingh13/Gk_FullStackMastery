@@ -18,6 +18,9 @@ public class Product {
 
     private String description;
 
+    public Product() {
+    }
+
     public Product(String name, Double price, String description) {
         this.name = name;
         this.price = price;

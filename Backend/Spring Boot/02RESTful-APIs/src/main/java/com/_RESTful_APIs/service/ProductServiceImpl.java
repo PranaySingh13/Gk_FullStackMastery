@@ -3,17 +3,16 @@ package com._RESTful_APIs.service;
 import com._RESTful_APIs.dto.ProductRequest;
 import com._RESTful_APIs.dto.ProductResponse;
 import com._RESTful_APIs.entity.Product;
+import com._RESTful_APIs.exception.ProductNotFoundException;
 import com._RESTful_APIs.mapper.ProductMapper;
 import com._RESTful_APIs.repository.ProductRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 /*
 A widely recommended pattern is to put @Transactional(readOnly = true) at the class level, and then explicitly add @Transactional (which defaults to readOnly = false) only on methods that insert, update, or delete data. This improves performance on reads while keeping write operations explicit and safe.
@@ -51,22 +50,34 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductResponse getProductById(Long id) {
-        Optional<Product> product = repository.findById(id);
-        return mapper.toResponse(product.get());
+        Product product = repository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
+        return mapper.toResponse(product);
     }
 
     @Override
+    @Transactional
     public ProductResponse updateProduct(Long id, ProductRequest request) {
-        return null;
+        Product product = repository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
+        product.setName(request.name());
+        product.setPrice(request.price());
+        product.setDescription(request.description());
+        Product updatedProduct = repository.save(product);
+        return mapper.toResponse(updatedProduct);
     }
 
     @Override
+    @Transactional
     public ProductResponse updatePrice(Long id, Double price) {
-        return null;
+        Product product = repository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
+        product.setPrice(price);
+        Product updatedPriceProduct = repository.save(product);
+        return mapper.toResponse(updatedPriceProduct);
     }
 
     @Override
+    @Transactional
     public void deleteProduct(Long id) {
-
+        Product product = repository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
+        repository.delete(product);
     }
 }
